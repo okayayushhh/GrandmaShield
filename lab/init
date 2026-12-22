@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs only inside the disposable Linux VM.
+export PATH=/bin:/usr/bin:/usr/local/bin:/usr/sbin:/sbin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+exec </dev/hvc0 >/dev/hvc0 2>&1
+stty -echo
+cd /project || exit 1
+chmod 1777 /tmp
+mkdir -p /home/demo/.ssh
+chown -R 1000:1000 /home/demo
+chmod 0755 /home/demo /home/demo/.ssh
+echo 'demo:x:1000:1000:Demo:/home/demo:/bin/sh' >> /etc/passwd
+echo 'demo:x:1000:' >> /etc/group
+export HOME=/home/demo
+setpriv --reuid=1000 --regid=1000 --clear-groups node guest.js
+echo o > /proc/sysrq-trigger
+sleep 2

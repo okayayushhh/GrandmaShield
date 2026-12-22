@@ -1,0 +1,14 @@
+.DS_Store
+._*
+node_modules/
+.env
+.env.*
+*.log
+*.zip
+*.zip.sha256
+*.tar.gz
+dist/
+coverage/
+GrandmaShield-*.txt
+GrandmaShield-*.json
+reports/

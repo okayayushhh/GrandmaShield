@@ -1,0 +1,14 @@
+{
+  "name": "grandmashield",
+  "version": "1.1.0",
+  "description": "Live security checkups for macOS and Linux, with guided fixes and optional Linux hardening",
+  "private": true,
+  "scripts": {
+    "start": "node server.js --open",
+    "scan": "node server.js --scan",
+    "test": "node --test tests/*.test.js",
+    "demo": "node scripts/build-demo.js"
+  },
+  "engines": { "node": ">=22" },
+  "os": ["darwin", "linux"]
+}

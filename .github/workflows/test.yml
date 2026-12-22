@@ -1,0 +1,33 @@
+name: Test GrandmaShield
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: [22, 24, 26]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Check launchers and run tests
+        run: |
+          sh -n start.sh
+          sh -n Start.command
+          sh -n scripts/runtime.sh
+          bash -n "Linux Lab.command"
+          bash -n lab/prepare.sh
+          node --check ui/app.js
+          node --test tests/*.test.js
+          node scripts/build-demo.js
+      - name: Smoke test the read-only launcher
+        run: |
+          GRANDMASHIELD_OFFLINE=1 sh start.sh --json > "$RUNNER_TEMP/scan.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/scan.json'); if (r.platform!==process.platform || r.source!=='live' || r.score===null) process.exit(1)"

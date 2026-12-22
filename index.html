@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#087f69">
+  <title>GrandmaShield · Security overview</title>
+  <link rel="icon" href="ui/logo.svg">
+  <link rel="stylesheet" href="ui/style.css">
+  <script defer src="ui/rules.js"></script>
+  <script defer src="ui/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <button class="brand" data-act="overview"><img src="ui/logo.svg" alt="" width="38" height="42"><span>Grandma<span>Shield</span></span></button>
+      <nav aria-label="Main"></nav>
+      <div class="tools">
+        <button id="help" class="quiet" data-act="help" aria-label="Help"></button>
+        <button id="mode" class="outline" data-act="mode" aria-haspopup="dialog"></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><noscript>Enable JavaScript in your browser to use GrandmaShield.</noscript></main>
+  <footer></footer>
+  <dialog aria-labelledby="modalTitle"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
