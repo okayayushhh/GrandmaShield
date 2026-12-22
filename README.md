@@ -2,26 +2,8 @@
 
 GrandmaShield is a local security checkup for **macOS and Linux**. It inspects the computer you run it on, explains the results and suggests next steps in plain language. Scanning is read-only. On Linux you can also approve selected changes one at a time.
 
-**[Download the project ZIP](https://github.com/okayayushhh/GrandmaShield/archive/refs/heads/main.zip)** · [Technical guide](docs/Technical-Guide.md) · [Presentation](docs/GrandmaShield.pdf) · [Rehearsal guide](docs/GrandmaShield-Team-Guide.pdf)
+**[Download the project ZIP](https://github.com/okayayushhh/GrandmaShield/archive/refs/heads/main.zip)** · [Technical guide](docs/Technical-Guide.md) 
 
-## Team resources
-
-| Goal | Where to start |
-| --- | --- |
-| Run a real check | [Download and run](#download-and-run) on your own Mac or Linux computer |
-| Understand the project | [Technical guide](docs/Technical-Guide.md) with architecture, scoring, evidence, recovery, testing and limitations |
-| Present the project | [Editable PowerPoint with speaker notes](docs/GrandmaShield.pptx) or [slides in PDF](docs/GrandmaShield.pdf) |
-| Rehearse together | [Editable Word guide](docs/GrandmaShield-Team-Guide.docx) or [printable PDF](docs/GrandmaShield-Team-Guide.pdf) with timings, handoffs and panel questions |
-| Show the software | [Three-minute walkthrough](PRESENTATION.md) or open [GrandmaShield Demo.html](GrandmaShield%20Demo.html) from the extracted folder for a simulation |
-
-<details>
-<summary>See the Linux lab dashboard before both folder changes</summary>
-
-![The disposable Ubuntu lab showing a score of 66, four findings and three unverified settings](docs/images/linux-lab.png)
-
-[View the result after both changes and a fresh scan](docs/images/linux-rescan.png)
-
-</details>
 
 ## Download and run
 
@@ -51,10 +33,6 @@ The download supports Apple silicon and Intel Macs, and ARM64 and x86-64 Linux w
 | `sh start.sh --help` | Show launch options. |
 
 On Linux without a graphical session the default command prints the text report. Both report commands work without a browser or running server. A successful scan exits with status zero even when findings need review. Inspect `needsAttention`, `unverified` and `score` in JSON. A null score means no checks could be verified.
-
-### Demo and classroom use
-
-For sample results, open **GrandmaShield Demo.html** in the extracted folder, or switch modes from the live dashboard. Opening a web page alone cannot inspect the operating system. **Linux Lab.command** starts a separate, temporary Linux computer on an Apple silicon Mac. See [the presentation guide](PRESENTATION.md).
 
 ## How to use it
 
