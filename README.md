@@ -2,6 +2,27 @@
 
 GrandmaShield is a local security checkup for **macOS and Linux**. It inspects the computer you run it on, explains the results and suggests next steps in plain language. Scanning is read-only. On Linux you can also approve selected changes one at a time.
 
+**[Download the project ZIP](https://github.com/okayayushhh/GrandmaShield/archive/refs/heads/main.zip)** · [Technical guide](docs/Technical-Guide.md) · [Presentation](docs/GrandmaShield.pdf) · [Rehearsal guide](docs/GrandmaShield-Team-Guide.pdf)
+
+## Team resources
+
+| Goal | Where to start |
+| --- | --- |
+| Run a real check | [Download and run](#download-and-run) on your own Mac or Linux computer |
+| Understand the project | [Technical guide](docs/Technical-Guide.md) with architecture, scoring, evidence, recovery, testing and limitations |
+| Present the project | [Editable PowerPoint with speaker notes](docs/GrandmaShield.pptx) or [slides in PDF](docs/GrandmaShield.pdf) |
+| Rehearse together | [Editable Word guide](docs/GrandmaShield-Team-Guide.docx) or [printable PDF](docs/GrandmaShield-Team-Guide.pdf) with timings, handoffs and panel questions |
+| Show the software | [Three-minute walkthrough](PRESENTATION.md) or open [GrandmaShield Demo.html](GrandmaShield%20Demo.html) from the extracted folder for a simulation |
+
+<details>
+<summary>See the Linux lab dashboard before both folder changes</summary>
+
+![The disposable Ubuntu lab showing a score of 66, four findings and three unverified settings](docs/images/linux-lab.png)
+
+[View the result after both changes and a fresh scan](docs/images/linux-rescan.png)
+
+</details>
+
 ## Download and run
 
 1. On GitHub choose **Code → Download ZIP**. Extract the entire folder.
@@ -33,7 +54,7 @@ On Linux without a graphical session the default command prints the text report.
 
 ### Demo and classroom use
 
-For sample results, open **index.html** and select **Try the sample demo**, or switch modes from the live dashboard. Opening a web page alone cannot inspect the operating system. To create a self-contained offline demo with Node on your PATH, run `node scripts/build-demo.js`. **Linux Lab.command** starts a separate, temporary Linux computer on an Apple silicon Mac. See [the presentation guide](PRESENTATION.md).
+For sample results, open **GrandmaShield Demo.html** in the extracted folder, or switch modes from the live dashboard. Opening a web page alone cannot inspect the operating system. **Linux Lab.command** starts a separate, temporary Linux computer on an Apple silicon Mac. See [the presentation guide](PRESENTATION.md).
 
 ## How to use it
 
